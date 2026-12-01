@@ -24,3 +24,6 @@ report/maintained/
 
 # The remastered edition is not public. See claude_control/protocols/remaster.md.
 remaster/
+
+# Rendering README.qmd writes the report here too; the tracked copy is report/.
+/flores_coppock_2018_report.pdf
