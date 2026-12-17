@@ -1391,19 +1391,19 @@ seed to pin and no sampler change to inherit.
 
 | Item      | Value                  |
 |:----------|:-----------------------|
-| R version | 4.6.2                  |
+| R version | 4.6.1                  |
 | Platform  | aarch64-apple-darwin23 |
-| Date run  | 2026-11-13             |
+| Date run  | 2026-12-16             |
 
-| Package         | Version |
-|:----------------|:--------|
-| estimatr        | 2.0.1   |
-| marginaleffects | 1.0.0   |
-| dplyr           | 1.2.1   |
-| ggplot2         | 4.0.3   |
-| tidyr           | 1.3.2   |
-| purrr           | 1.2.2   |
-| readr           | 2.2.0   |
-| here            | 1.0.2   |
+| Package         | Version    |
+|:----------------|:-----------|
+| estimatr        | 2.0.1.9000 |
+| marginaleffects | 0.32.0     |
+| dplyr           | 1.2.1      |
+| ggplot2         | 4.0.3      |
+| tidyr           | 1.3.2      |
+| purrr           | 1.2.2      |
+| readr           | 2.2.0      |
+| here            | 1.0.2      |
 
 Package versions used for the run behind this report.

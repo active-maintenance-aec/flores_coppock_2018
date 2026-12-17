@@ -7,6 +7,13 @@ format:
     toc: true
   pdf:
     output-file: flores_coppock_2018_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     toc-depth: 2
     number-sections: true
@@ -279,8 +286,13 @@ gt |>
     caption = "Ground truth: the published value against the value the deposited scripts print and the value the maintained rewrite computes. A blank Archive column means no deposited script prints the quantity."
   ) |>
   latex_only(\(k) k |>
-    kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 5) |>
-    column_spec(2, width = "6cm"))
+    kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 7) |>
+    column_spec(1, width = "3.1cm") |>
+    column_spec(2, width = "4.7cm") |>
+    column_spec(3:4, width = "1.15cm") |>
+    column_spec(5, width = "0.8cm") |>
+    column_spec(6, width = "1.2cm") |>
+    column_spec(7, width = "0.8cm"))
 ```
 
 ## Table 2 has no code
@@ -438,13 +450,17 @@ float_coverage |>
          plotted_reproduced, note) |>
   kable(
     booktabs = TRUE,
-    col.names = c("Float", "Numbers it prints", "Covered", "Reproduce", "Plotted",
-                  "Plotted, reproduced", "Note"),
+    col.names = if (latex_out) {
+      c("Float", "Prints", "Covered", "Repro.", "Plotted", "Plot. repro.", "Note")
+    } else {
+      c("Float", "Numbers it prints", "Covered", "Reproduce", "Plotted",
+        "Plotted, reproduced", "Note")
+    },
     caption = "Coverage per published float."
   ) |>
   latex_only(\(k) k |>
     kable_styling(latex_options = c("hold_position"), font_size = 7) |>
-    column_spec(7, width = "6cm"))
+    column_spec(7, width = "5.3cm"))
 ```
 
 `r n_float_covered` of the `r n_float_published` numbers the article's floats carry are covered. The `r n_float_published - n_float_covered` that are not fall into two groups: Table 1's eight language indicators, which are notation, and Table 4's nine advertisement running times and election years, which the deposit does not record. Table 4 carries no estimate at all: it is the six advertisements' titles, running times, links and full transcripts in English and Spanish, which `ground_truth/extract_published_table_4.R` parses word by word out of the published table into `published_table_4_transcripts.csv`, so the one float in the article whose content is text rather than numbers is recorded rather than merely counted. Figures 1 and 2 print no estimate on their faces, so what each asserts is the number of estimates it plots, counted off the published page and recomputed from the figure's own CSV.
